@@ -1,3 +1,10 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
+
 public class HomeController : BaseC
 {
     private readonly Ai _ai;
@@ -30,10 +37,11 @@ public class HomeController : BaseC
             r = r.Where(p => p.Type == type);
 
         if (max.HasValue)
-            r = r.Where(p => p.Price <= max);
+            r = r.Where(p => p.Price <= max.Value);
 
         if (!string.IsNullOrEmpty(gender))
-            r = r.Where(p => p.Gender == gender || p.Gender == "Any");
+            r = r.Where(p =>
+                p.Gender == gender || p.Gender == "Any");
 
         if (wifi) r = r.Where(p => p.Wifi);
         if (food) r = r.Where(p => p.Food);
@@ -47,7 +55,6 @@ public class HomeController : BaseC
         };
 
         int total = await r.CountAsync();
-
         const int sz = 9;
 
         int pages = Math.Max(
@@ -62,10 +69,12 @@ public class HomeController : BaseC
 
         Favs();
 
-        return View(
-            await r.Skip((page - 1) * sz)
-                   .Take(sz)
-                   .ToListAsync());
+        var result = await r
+            .Skip((page - 1) * sz)
+            .Take(sz)
+            .ToListAsync();
+
+        return View(result);
     }
 
     public async Task<IActionResult> Details(int id)
@@ -133,5 +142,7 @@ public class HomeController : BaseC
     {
         return View(code);
     }
+}
+
 }
 
