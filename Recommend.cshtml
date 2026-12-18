@@ -1,0 +1,9 @@
+@model RecVm
+@{ ViewData["Title"]="AI Finder"; }
+<section class="wrap"><h1>✨ AI Property Finder</h1><p class="muted">Describe what you need in plain words. Our AI ranks the best matches for you.</p>
+<form class="panel aiform" method="post"><textarea asp-for="Prompt" maxlength="500" placeholder="e.g. I am a first-year girl student, need a safe hostel near college with food and WiFi under ₹4500"></textarea>
+<div class="filters light"><input asp-for="Budget" type="number" min="0" placeholder="Budget ₹/month"><select asp-for="Type"><option value="">Any type</option><option>Hostel</option><option>PG</option><option>Flat</option><option>Room</option></select><select asp-for="Gender"><option value="">Any gender</option><option>Boys</option><option>Girls</option></select>
+<label><input type="checkbox" asp-for="Wifi"> WiFi</label><label><input type="checkbox" asp-for="Food"> Food</label><label><input type="checkbox" asp-for="Ac"> AC</label><button class="btn">✨ Find matches</button></div></form>
+@if(Model.Results!=null){<p class="badge @(Model.UsedAi?"ai":"")">@(Model.UsedAi?"Powered by Claude AI":"Smart matching engine (add an Anthropic API key to enable Claude AI)")</p>
+@if(Model.Results.Count==0){<p class="muted">No matches found. Try changing your preferences.</p>}
+<div class="grid">@foreach(var r in Model.Results){<div><div class="match"><div style="width:@(r.R.Score)%"></div><span>@r.R.Score% match</span></div><p class="why">@r.R.Reason</p><partial name="_Card" model="r.P" view-data="ViewData"/></div>}</div>}</section>

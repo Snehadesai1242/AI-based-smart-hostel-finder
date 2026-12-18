@@ -1,0 +1,3 @@
+@model int?
+@{ ViewData["Title"]="Oops"; }
+<div class="auth center"><h1>@(Model==404?"404":"Oops")</h1><p>@(Model==404?"We couldn't find that page.":"Something went wrong. Please try again.")</p><a class="btn" href="/">Back to home</a></div>

@@ -1,0 +1,5 @@
+@model Booking
+@{ ViewData["Title"]="Receipt"; }
+<div class="auth wide receipt"><h2>Payment receipt</h2><p class="muted">Receipt #@Model.Id · Paid on @Model.PaidOn?.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</p>
+<table><tr><th>Property</th><td>@Model.Property.Title</td></tr><tr><th>Guest</th><td>@Model.User.Name</td></tr><tr><th>Start date</th><td>@Model.FromDate.ToString("dd MMM yyyy")</td></tr><tr><th>Duration</th><td>@Model.Months month(s)</td></tr><tr><th>Amount paid</th><td><b>₹@Model.Amount.ToString("N0")</b></td></tr><tr><th>Payment ID</th><td>@Model.PaymentId</td></tr></table>
+<button class="btn" data-print>🖨 Print receipt</button> <a class="btn ghost" href="/Dashboard">Back</a></div>

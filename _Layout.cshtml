@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Find verified hostels, PGs, rooms and flats in Gadhinglaj with AI recommendations.">
+<title>@ViewData["Title"] · HostelFinder Pro</title><link rel="stylesheet" href="~/css/site.css"></head><body>
+@Html.AntiForgeryToken()
+<nav class="nav"><a class="logo" href="/">🏠 Hostel<span>Finder</span> Pro</a><button id="mb" data-toggle=".links" aria-label="Menu">☰</button>
+<div class="links"><a href="/">Explore</a><a href="/Home/Recommend">✨ AI Finder</a><a href="/Home/Map">Map</a>
+@if(User.Identity.IsAuthenticated){<a href="/Dashboard">Dashboard</a><form method="post" action="/Account/Logout" class="inl"><button class="btn sm ghost">Logout (@User.Identity.Name)</button></form>}else{<a href="/Account/Login">Login</a><a href="/Account/Register" class="btn sm">Sign up</a>}</div></nav>
+@if(TempData["Msg"]!=null){<div class="toast">@TempData["Msg"]</div>}@if(TempData["Err"]!=null){<div class="toast bad">@TempData["Err"]</div>}
+<main>@RenderBody()</main>
+<footer><div class="fcols"><div><b>HostelFinder Pro</b><p>Verified hostels, PGs, rooms and flats in Gadhinglaj, Maharashtra.</p></div><div><b>Explore</b><a href="/">All listings</a><a href="/Home/Recommend">AI Finder</a><a href="/Home/Map">Map</a></div><div><b>Account</b><a href="/Account/Login">Login</a><a href="/Account/Register">Register</a><a href="/Dashboard">Dashboard</a></div></div><p class="copy">© 2026 HostelFinder Pro. All rights reserved.</p></footer>
+<script src="~/js/site.js"></script>@await RenderSectionAsync("Scripts",required:false)</body></html>

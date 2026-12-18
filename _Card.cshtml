@@ -1,0 +1,6 @@
+@model Property
+@{ var favs=(List<int>)ViewBag.Favs ?? new List<int>(); }
+<div class="card reveal"><a href="/Home/Details/@Model.Id" class="img"><img src="@Model.Cover" alt="@Model.Title" loading="lazy"><span class="tag">@Model.Type</span>@if(!Model.Approved){<span class="tag pend">Pending approval</span>}</a>
+<div class="cb"><div class="row"><h3>@Model.Title</h3>@if(Model.Reviews.Count>0){<span class="rate">★ @Model.Avg.ToString("0.0")</span>}</div><p class="muted">📍 @Model.Address</p>
+<div class="chips"><i>@Model.Gender</i>@if(Model.Wifi){<i>WiFi</i>}@if(Model.Food){<i>Food</i>}@if(Model.Ac){<i>AC</i>}@if(Model.Parking){<i>Parking</i>}</div>
+<div class="row"><b class="price">₹@Model.Price.ToString("N0")<small>/mo</small></b>@if(User.Identity.IsAuthenticated){<form method="post" action="/Action/Fav/@Model.Id"><button class="heart" aria-label="Favorite">@(favs.Contains(Model.Id)?"❤️":"🤍")</button></form>}</div></div></div>

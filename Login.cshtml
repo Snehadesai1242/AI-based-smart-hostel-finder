@@ -1,0 +1,4 @@
+@model LoginVm
+@{ ViewData["Title"]="Login"; }
+<div class="auth reveal"><h2>Welcome back</h2><div asp-validation-summary="All" class="err"></div><form method="post"><input type="hidden" asp-for="ReturnUrl"><input asp-for="Email" placeholder="Email" autocomplete="email"><input asp-for="Password" type="password" placeholder="Password" autocomplete="current-password"><button class="btn">Login</button>
+<p class="muted">New here? <a href="/Account/Register">Create an account</a></p><p class="muted small">Demo accounts: admin@demo.com / Admin@123 · owner@demo.com / Owner@123 · user@demo.com / User@123</p></form></div>

@@ -1,0 +1,4 @@
+@model RegisterVm
+@{ ViewData["Title"]="Sign up"; }
+<div class="auth reveal"><h2>Create your account</h2><div asp-validation-summary="All" class="err"></div><form method="post"><input asp-for="Name" placeholder="Full name"><input asp-for="Email" placeholder="Email" autocomplete="email"><input asp-for="Phone" placeholder="10-digit mobile number" inputmode="numeric">
+<input asp-for="Password" type="password" placeholder="Password (8+ chars, upper, lower, digit)" autocomplete="new-password"><input asp-for="ConfirmPassword" type="password" placeholder="Confirm password"><select asp-for="Role"><option value="User">I'm looking for a stay</option><option value="Owner">I'm a property owner</option></select><button class="btn">Sign up</button></form></div>

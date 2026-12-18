@@ -1,0 +1,10 @@
+@model Property
+@{ ViewData["Title"]="Property"; bool edit=Model.Id>0; }
+<div class="auth wide reveal"><h2>@(edit?"Edit":"Add") property</h2><div asp-validation-summary="All" class="err"></div>
+<form method="post" enctype="multipart/form-data" action="/Property/@(edit?"Edit":"Create")"><input type="hidden" asp-for="Id">
+<label>Title<input asp-for="Title"></label><div class="two3"><label>Type<select asp-for="Type"><option>Hostel</option><option>PG</option><option>Flat</option><option>Room</option></select></label><label>Gender<select asp-for="Gender"><option>Any</option><option>Boys</option><option>Girls</option></select></label><label>Rooms<input asp-for="Rooms" type="number"></label></div>
+<div class="two3"><label>Price per month (₹)<input asp-for="Price" type="number" step="1"></label><label>Latitude<input asp-for="Lat" type="number" step="any"></label><label>Longitude<input asp-for="Lng" type="number" step="any"></label></div>
+<label>Address<input asp-for="Address"></label><label>Description<textarea asp-for="Description" rows="4"></textarea></label>
+<div class="chips"><label><input type="checkbox" asp-for="Wifi"> WiFi</label><label><input type="checkbox" asp-for="Food"> Food</label><label><input type="checkbox" asp-for="Ac"> AC</label><label><input type="checkbox" asp-for="Parking"> Parking</label></div>
+@if(edit&&Model.Images.Count>0){<p class="muted">Current images (tick to remove)</p><div class="thumbs">@foreach(var i in Model.Images){<label class="rm"><img src="@i.Url" alt=""><input type="checkbox" name="remove" value="@i.Id"></label>}</div>}
+<label>Upload images (JPG/PNG/WEBP, max 3 MB each, up to 6)<input type="file" name="files" accept=".jpg,.jpeg,.png,.webp" multiple></label><button class="btn">Save property</button></form></div>

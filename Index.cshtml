@@ -1,0 +1,13 @@
+@model List<Property>
+@{ ViewData["Title"]="Find Hostels, PGs & Flats"; int pg=ViewBag.Page, pages=ViewBag.Pages;
+ string PageUrl(int n){ var d=Context.Request.Query.Where(k=>k.Key!="page").ToDictionary(k=>k.Key,k=>(object)k.Value.ToString()); d["page"]=n; return Url.Action("Index","Home",new RouteValueDictionary(d)); } }
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><span class="pill">Gadhinglaj's #1 stay finder</span><h1>Find your perfect <span class="grad">hostel, PG or flat</span></h1><p>Verified listings, instant booking, secure online payment and Claude-powered recommendations.</p>
+<form class="filters" method="get"><input name="q" placeholder="Search name, area or keyword" value="@Context.Request.Query["q"]">
+<select name="type"><option value="">Any type</option><option>Hostel</option><option>PG</option><option>Flat</option><option>Room</option></select><select name="gender"><option value="">Any gender</option><option>Boys</option><option>Girls</option></select>
+<input name="max" type="number" min="0" placeholder="Max ₹/month" value="@Context.Request.Query["max"]"><select name="sort"><option value="">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+<label><input type="checkbox" name="wifi" value="true"> WiFi</label><label><input type="checkbox" name="food" value="true"> Food</label><label><input type="checkbox" name="ac" value="true"> AC</label><button class="btn">🔍 Search</button></form></section>
+<section class="wrap"><div class="row"><h2>@ViewBag.Total properties found</h2><a class="btn ghost sm" href="/Home/Recommend">✨ Try the AI Finder</a></div>
+@if(Model.Count==0){<p class="muted">No properties match your filters. Try widening your search.</p>}
+<div class="grid">@foreach(var p in Model){<partial name="_Card" model="p" view-data="ViewData"/>}</div>
+@if(pages>1){<div class="pager">@if(pg>1){<a href="@PageUrl(pg-1)">← Prev</a>}@for(int i=1;i<=pages;i++){<a class="@(i==pg?"on":"")" href="@PageUrl(i)">@i</a>}@if(pg<pages){<a href="@PageUrl(pg+1)">Next →</a>}</div>}</section>
+<section class="wrap"><h2 class="center">How it works</h2><div class="steps"><div class="step reveal"><b>1</b><h3>Search or ask AI</h3><p>Filter listings or describe what you need in your own words.</p></div><div class="step reveal"><b>2</b><h3>Book instantly</h3><p>Pick your start date and duration in a few clicks.</p></div><div class="step reveal"><b>3</b><h3>Pay securely</h3><p>Pay online with Razorpay and get email and SMS confirmation.</p></div></div></section>
